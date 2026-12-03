@@ -59,7 +59,7 @@ export function machineSVG(drinkName, uid = 'lcl') {
 
   const cup = c.glass
     ? `<path d="${cupPath(c)}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>`
-    : `<path d="${cupPath(c)}" style="fill:${v('cup')}"/><path d="${cupPath(c, 5)}" fill="#000" fill-opacity=".45"/>`;
+    : `<path d="${cupPath(c)}" style="fill:${v('cup')}"/><path d="${cupPath(c, 5)}" fill="#000" fill-opacity=".42"/>`;
 
   const glassShine = c.glass
     ? `<path d="M${CX - hw + 9} ${c.top + 12}L${CX - c.botW / 2 + 8} ${bottom - 16}" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`
