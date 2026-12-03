@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essai du loader</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0f1d17; color: #edf3ee; padding: 24px; }
+  button, select { font: inherit; min-height: 44px; padding: 8px 14px; margin: 4px; border-radius: 8px; }
+  label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4px 0; }
+</style>
+</head>
+<body>
+<h1>Essai du loader (fichier local, ne pas committer)</h1>
+<p>
+  <label>Boisson
+    <select id="drink">
+      <option value="espresso">Espresso</option>
+      <option value="long">Café long</option>
+      <option value="cappuccino">Cappuccino</option>
+      <option value="latte">Latte</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="dismissible"> Fermable (Échap)</label>
+  <label><input type="checkbox" id="reduced"> Mouvement réduit</label>
+</p>
+<p>
+  <button id="indet">Durée indéterminée (6 s)</button>
+  <button id="progress">Progression 0 → 100 %</button>
+  <button id="error">Erreur</button>
+</p>
+<script type="module">
+  import { CoffeeLoader } from './src/index.js';
+
+  const loader = new CoffeeLoader();
+  window.loader = loader; // pour tester dans la console : loader.start(), loader.setProgress(50)…
+  let timer;
+  loader.on('close', () => clearInterval(timer));
+
+  function prepare() {
+    clearInterval(timer);
+    loader.stop();
+    loader.configure({
+      drink: document.getElementById('drink').value,
+      dismissible: document.getElementById('dismissible').checked,
+      reducedMotion: document.getElementById('reduced').checked ? 'always' : 'auto',
+    });
+  }
+
+  document.getElementById('indet').onclick = () => {
+    prepare();
+    loader.start();
+    timer = setTimeout(() => loader.done(), 6000);
+  };
+
+  document.getElementById('progress').onclick = () => {
+    prepare();
+    loader.start();
+    let p = 0;
+    timer = setInterval(() => {
+      p += 3;
+      if (p >= 100) { clearInterval(timer); loader.done(); }
+      else loader.setProgress(p);
+    }, 120);
+  };
+
+  document.getElementById('error').onclick = () => {
+    prepare();
+    loader.start();
+    timer = setTimeout(() => loader.fail('Le serveur du musée ne répond pas.'), 2500);
+  };
+</script>
+</body>
+</html>

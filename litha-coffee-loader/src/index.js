@@ -315,7 +315,13 @@ export class CoffeeLoader {
           got += value.length;
           this.setProgress((got / total) * 100);
         }
-        out = new Response(new Blob(chunks), { status: res.status, statusText: res.statusText, headers: res.headers });
+        const body = new Uint8Array(got);
+        let at = 0;
+        for (const c of chunks) {
+          body.set(c, at);
+          at += c.length;
+        }
+        out = new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
       }
       if (!res.ok) {
         const err = new Error('HTTP ' + res.status);
@@ -526,7 +532,9 @@ export class CoffeeLoader {
   }
 
   _onFocusIn(e) {
-    if (this._open && e.target !== this._host && !this._host.contains(e.target)) {
+    const t = e.target;
+    // Un autre loader ouvert garde son propre focus (évite une boucle entre deux modales).
+    if (this._open && t !== this._host && !this._host.contains(t) && !(t && t.localName === TAG)) {
       this._dialog.focus();
     }
   }
