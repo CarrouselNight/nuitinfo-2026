@@ -1,6 +1,12 @@
+import os
+import secrets
+
 from flask import Flask, Response, request
+from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+csrf = CSRFProtect(app)
 
 ACCUEIL = """MUSEE DES REUSSITES DE L'HUMANITE
 
@@ -19,4 +25,4 @@ def accueil():
     return "<h1>Musée des réussites de l'Humanité</h1>"
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
