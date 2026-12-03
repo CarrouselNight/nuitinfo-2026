@@ -1,0 +1,17 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Carrousel2"
+      identity-hash: "31d9255cbbc91f6b3cd8c713d009941eab5deccce8cc9c505aa6a37312ea692b"
+      sonar-org: "carrouselnight"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
