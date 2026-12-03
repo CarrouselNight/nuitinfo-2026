@@ -1,0 +1,93 @@
+{
+  "name": "litha-coffee-loader",
+  "version": "1.0.0",
+  "description": "Loader modal animé : une machine Litha Espresso remplit une tasse pendant vos chargements. Sans dépendance, indépendant du framework, accessible.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./types/index.d.ts",
+  "unpkg": "./dist/litha-coffee-loader.iife.js",
+  "jsdelivr": "./dist/litha-coffee-loader.iife.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./types/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./vue": {
+      "types": "./types/vue.d.ts",
+      "import": "./dist/vue.js",
+      "require": "./dist/vue.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "loader",
+    "loading",
+    "spinner",
+    "progress",
+    "modal",
+    "coffee",
+    "espresso",
+    "animation",
+    "svg",
+    "accessibility",
+    "web-component",
+    "react",
+    "vue",
+    "nuit-de-l-info",
+    "litha"
+  ],
+  "author": "CarrouselNight",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarrouselNight/nuitinfo-2026.git",
+    "directory": "litha-coffee-loader"
+  },
+  "homepage": "https://github.com/CarrouselNight/nuitinfo-2026/",
+  "bugs": {
+    "url": "https://github.com/CarrouselNight/nuitinfo-2026/issues"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "vue": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "jsdom": "^25.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
