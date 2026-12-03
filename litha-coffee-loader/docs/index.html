@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litha Coffee Loader : un loader qui fait couler le café</title>
+<meta name="description" content="Loader modal animé et accessible : une machine Litha Espresso remplit une tasse pendant vos chargements. Sans dépendance, pour tous les frameworks.">
+<meta name="theme-color" content="#0f1d17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1d17'/%3E%3Cpath d='M8 12h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z' fill='%23f0a23b'/%3E%3Cpath d='M22 14h2a3 3 0 0 1 0 6h-2' fill='none' stroke='%23f0a23b' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0f1d17;
+    --surface: #142820;
+    --line: #26413a;
+    --text: #edf3ee;
+    --muted: #a8beb3;
+    --accent: #f0a23b;
+    --accent-ink: #1c120a;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
+  .skip { position: absolute; left: 8px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 8px; font-weight: 700; z-index: 10; }
+  .skip:focus { top: 8px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .brand { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  header.top nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  header.top nav a { color: var(--muted); text-decoration: none; padding: 10px 0; }
+  header.top nav a:hover { color: var(--text); }
+
+  .hero { padding-block: clamp(48px, 9vw, 104px) clamp(36px, 6vw, 64px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+  .eyebrow { margin: 0 0 14px; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 6.2vw, 4.4rem); line-height: 1.02; letter-spacing: -.015em; }
+  .lede { margin: 22px 0 0; max-width: 34em; color: var(--muted); font-size: 1.1rem; }
+  .install { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b1611; }
+  .install code { flex: 1; min-width: 0; padding: 14px 16px; font: 15px/1.4 var(--mono); white-space: nowrap; overflow-x: auto; }
+  .install code::before { content: "$ "; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 .95rem/1.2 var(--sans); cursor: pointer; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .install .btn { border: 0; border-left: 1px solid var(--line); border-radius: 0; min-width: 92px; }
+  .note { margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+
+  section { padding-block: clamp(40px, 7vw, 80px); border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.15; }
+  .section-intro { margin: 0 0 32px; color: var(--muted); max-width: 40em; }
+
+  .play { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  form fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+  legend, .label { display: block; font-weight: 600; margin-bottom: 10px; }
+  .drinks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 10px; text-align: center; font-size: .92rem; }
+  .chip input:checked + span { border-color: var(--accent); background: rgba(240, 162, 59, .12); color: var(--text); font-weight: 600; }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .colors { display: flex; gap: 18px; flex-wrap: wrap; }
+  .colors label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  input[type="color"] { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: transparent; cursor: pointer; }
+  input[type="text"], select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #0b1611; color: var(--text); font: inherit; }
+  .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px 16px; }
+  .checks label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .code { position: sticky; top: 16px; }
+  pre { margin: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #0b1611; overflow-x: auto; font: 14px/1.55 var(--mono); tab-size: 2; }
+  .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+  .code-head .label { margin: 0; }
+  .events { margin: 14px 0 0; min-height: 1.6em; color: var(--muted); font: 14px/1.5 var(--mono); }
+
+  .strengths { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; }
+  .strengths .big { font-family: var(--serif); font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.35; margin: 0; }
+  .strengths ul { margin: 0; padding: 0; list-style: none; }
+  .strengths li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .strengths li:first-child { padding-top: 0; }
+  .strengths li strong { color: var(--accent); }
+  .stats { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 28px; }
+  .stats div { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1; }
+  .stats small { display: block; margin-top: 6px; font: 500 .85rem/1.3 var(--sans); color: var(--muted); }
+
+  [role="tablist"] { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  [role="tab"] { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 .95rem var(--sans); cursor: pointer; }
+  [role="tab"][aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  footer { padding-block: 36px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 860px) {
+    .hero, .play, .strengths { grid-template-columns: minmax(0, 1fr); }
+    .code { position: static; }
+  }
+  @media (max-width: 480px) {
+    .drinks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions { grid-template-columns: minmax(0, 1fr); }
+    .install code { font-size: 13px; padding-inline: 12px; }
+    .install .btn { min-width: 76px; padding-inline: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#essayer">Aller au terrain de jeu</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">Litha <span>Coffee</span> Loader</a>
+    <nav aria-label="Liens du projet">
+      <a href="#essayer">Essayer</a>
+      <a href="#exemples">Exemples</a>
+      <a href="https://github.com/VOTRE-EQUIPE/nuitinfo_2026/tree/main/litha-coffee-loader">GitHub</a>
+      <a href="https://www.npmjs.com/package/litha-coffee-loader">npm</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Nuit de l'Info 2026 · défi Litha Espresso</p>
+        <h1>Faites couler le café, pas les performances.</h1>
+        <p class="lede">Un loader modal où une machine Litha Espresso remplit une tasse pendant vos chargements. Durée indéterminée ou progression réelle, sans dépendance, pour n'importe quel framework, et accessible au clavier comme aux lecteurs d'écran.</p>
+      </div>
+      <div>
+        <div class="install">
+          <code id="cmd">npm install litha-coffee-loader</code>
+          <button class="btn" type="button" id="copy">Copier</button>
+        </div>
+        <p class="note" id="copy-status" role="status" aria-live="polite">Environ 10 Ko gzip. ESM, CommonJS, CDN et types TypeScript.</p>
+        <p class="note"><button class="btn primary" type="button" id="hero-try">Lancer un espresso</button></p>
+      </div>
+    </div>
+
+    <section id="essayer" aria-labelledby="t-play">
+      <h2 id="t-play">Terrain de jeu</h2>
+      <p class="section-intro">Réglez le loader puis lancez un scénario. Le code ci-contre se met à jour avec vos choix : copiez-le tel quel dans votre projet.</p>
+      <div class="play">
+        <form id="opts" onsubmit="return false">
+          <fieldset>
+            <legend>Boisson</legend>
+            <div class="drinks">
+              <label class="chip"><input type="radio" name="drink" value="espresso" checked><span>Espresso</span></label>
+              <label class="chip"><input type="radio" name="drink" value="long"><span>Café long</span></label>
+              <label class="chip"><input type="radio" name="drink" value="cappuccino"><span>Cappuccino</span></label>
+              <label class="chip"><input type="radio" name="drink" value="latte"><span>Latte</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Couleurs</legend>
+            <div class="colors">
+              <label><input type="color" name="machine" value="#5a3420"> Machine</label>
+              <label><input type="color" name="accent" value="#f0a23b"> Accent</label>
+              <label><input type="color" name="background" value="#1c120a"> Fond</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <label class="label" for="msg">Message fixe <span style="font-weight:400;color:var(--muted)">(vide = messages en rotation)</span></label>
+            <input type="text" id="msg" name="message" placeholder="Chargement des salles du musée…" autocomplete="off">
+          </fieldset>
+          <fieldset>
+            <legend>Options</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="humor" checked> Humour</label>
+              <label><input type="checkbox" name="steam" checked> Vapeur</label>
+              <label><input type="checkbox" name="beans" checked> Grains</label>
+              <label><input type="checkbox" name="sound"> Son</label>
+              <label><input type="checkbox" name="dismissible"> Fermable</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <label class="label" for="motion">Animations</label>
+            <select id="motion" name="reducedMotion">
+              <option value="auto">Selon la préférence du système</option>
+              <option value="never">Toujours animées</option>
+              <option value="always">Mouvement réduit</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend>Scénarios</legend>
+            <div class="actions">
+              <button class="btn primary" type="button" data-run="indeterminate">Durée indéterminée</button>
+              <button class="btn" type="button" data-run="progress">Progression 0 → 100 %</button>
+              <button class="btn" type="button" data-run="api">Appel API simulé</button>
+              <button class="btn" type="button" data-run="error">Simuler une erreur</button>
+            </div>
+          </fieldset>
+        </form>
+        <div class="code">
+          <div class="code-head">
+            <p class="label" id="code-label">Votre configuration</p>
+            <button class="btn" type="button" id="copy-code">Copier le code</button>
+          </div>
+          <pre aria-labelledby="code-label" tabindex="0"><code id="live-code"></code></pre>
+          <p class="events" id="events" aria-live="off">Événements : en attente</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-why">
+      <h2 id="t-why">Pourquoi ce loader</h2>
+      <p class="section-intro">Un chargement est un moment d'attente : autant qu'il soit agréable, honnête sur la progression et utilisable par tout le monde.</p>
+      <div class="strengths">
+        <div>
+          <p class="big">Une seule classe JavaScript, rendue dans un Shadow DOM : le CSS de votre site ne la casse pas, et elle s'installe aussi bien dans un musée en React que dans une page sans framework.</p>
+          <div class="stats">
+            <div>0<small>dépendance</small></div>
+            <div>4<small>boissons</small></div>
+            <div>~10 Ko<small>gzip</small></div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Accessible.</strong> Rôle dialog, focus piégé et restauré, page inerte, annonces vocales aux paliers 25, 50 et 75 %, mouvement réduit respecté.</li>
+          <li><strong>Honnête.</strong> Durée indéterminée qui ne prétend jamais avoir fini, ou progression réelle via <code>setProgress()</code> et <code>loader.fetch()</code>.</li>
+          <li><strong>Personnalisable.</strong> Douze couleurs, messages en français ou en anglais, effets et son activables un par un.</li>
+          <li><strong>Sobre.</strong> Une seule boucle d'animation, arrêtée dès que la tasse ne bouge plus. Le son est synthétisé, aucun fichier à charger.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="exemples" aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemples</h2>
+      <p class="section-intro">Quatre façons de servir le café.</p>
+      <div role="tablist" aria-label="Exemples de code">
+        <button role="tab" id="tab-js" aria-controls="p-js" aria-selected="true">JavaScript</button>
+        <button role="tab" id="tab-promise" aria-controls="p-promise" aria-selected="false" tabindex="-1">Promesse</button>
+        <button role="tab" id="tab-react" aria-controls="p-react" aria-selected="false" tabindex="-1">React</button>
+        <button role="tab" id="tab-cdn" aria-controls="p-cdn" aria-selected="false" tabindex="-1">CDN</button>
+      </div>
+      <div role="tabpanel" id="p-js" aria-labelledby="tab-js" tabindex="0"><pre><code>import { CoffeeLoader } from 'litha-coffee-loader';
+
+const loader = new CoffeeLoader({ drink: 'cappuccino' });
+
+loader.start();              // durée indéterminée
+loader.setProgress(40);      // progression réelle
+await loader.done();         // tasse pleine, puis fermeture</code></pre></div>
+      <div role="tabpanel" id="p-promise" aria-labelledby="tab-promise" tabindex="0" hidden><pre><code>// Ouvre, puis done() ou fail() automatiquement
+const salles = await loader.wrap(
+  fetch('/api/salles').then((r) => r.json())
+);
+
+// Progression réelle grâce à Content-Length
+const res = await loader.fetch('/api/export');</code></pre></div>
+      <div role="tabpanel" id="p-react" aria-labelledby="tab-react" tabindex="0" hidden><pre><code>import { CoffeeLoaderProvider, useCoffee } from 'litha-coffee-loader/react';
+
+function Salles() {
+  const coffee = useCoffee();
+  const charger = () => coffee.wrap(api.getSalles());
+  return &lt;button onClick={charger}&gt;Visiter&lt;/button&gt;;
+}
+
+&lt;CoffeeLoaderProvider options={{ drink: 'latte' }}&gt;
+  &lt;Salles /&gt;
+&lt;/CoffeeLoaderProvider&gt;</code></pre></div>
+      <div role="tabpanel" id="p-cdn" aria-labelledby="tab-cdn" tabindex="0" hidden><pre><code>&lt;script src="https://unpkg.com/litha-coffee-loader"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const loader = new LithaCoffeeLoader.CoffeeLoader();
+  loader.start();
+  window.addEventListener('load', () =&gt; loader.done());
+&lt;/script&gt;</code></pre></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Réalisé pendant la Nuit de l'Info 2026 pour le défi de Litha Espresso Chartres : torréfaction aux granulés de bois, emballages biosourcés, cafés transportés à la voile.</p>
+    <p>Licence MIT · <a href="https://github.com/VOTRE-EQUIPE/nuitinfo_2026/tree/main/litha-coffee-loader">Code source</a></p>
+  </footer>
+</div>
+
+<script src="litha-coffee-loader.iife.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CoffeeLoader = window.LithaCoffeeLoader.CoffeeLoader;
+  var form = document.getElementById('opts');
+  var codeEl = document.getElementById('live-code');
+  var eventsEl = document.getElementById('events');
+  var defaults = { machine: '#5a3420', accent: '#f0a23b', background: '#1c120a' };
+  var timers = [];
+
+  var loader = new CoffeeLoader();
+  ['open', 'progress', 'done', 'error', 'cancel', 'close'].forEach(function (name) {
+    loader.on(name, function (detail) {
+      var extra = name === 'progress' ? ' ' + Math.round(detail) + ' %' : '';
+      eventsEl.textContent = 'Événement : ' + name + extra;
+    });
+  });
+  loader.on('close', clearTimers);
+
+  function clearTimers() {
+    timers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+    timers = [];
+  }
+
+  function readOptions() {
+    var f = form.elements;
+    var o = {
+      drink: form.querySelector('input[name="drink"]:checked').value,
+      colors: {},
+      message: f.message.value.trim() || null,
+      humor: f.humor.checked,
+      effects: { steam: f.steam.checked, ripple: true, beans: f.beans.checked },
+      sound: f.sound.checked,
+      dismissible: f.dismissible.checked,
+      reducedMotion: f.reducedMotion.value
+    };
+    ['machine', 'accent', 'background'].forEach(function (k) {
+      if (f[k].value.toLowerCase() !== defaults[k]) o.colors[k] = f[k].value;
+    });
+    return o;
+  }
+
+  function q(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
+
+  function renderCode() {
+    var o = readOptions();
+    var lines = [];
+    if (o.drink !== 'espresso') lines.push('  drink: ' + q(o.drink) + ',');
+    var c = Object.keys(o.colors);
+    if (c.length) lines.push('  colors: { ' + c.map(function (k) { return k + ': ' + q(o.colors[k]); }).join(', ') + ' },');
+    if (o.message) lines.push('  message: ' + q(o.message) + ',');
+    if (!o.humor) lines.push('  humor: false,');
+    if (!o.effects.steam || !o.effects.beans) {
+      var fx = [];
+      if (!o.effects.steam) fx.push('steam: false');
+      if (!o.effects.beans) fx.push('beans: false');
+      lines.push('  effects: { ' + fx.join(', ') + ' },');
+    }
+    if (o.sound) lines.push('  sound: true,');
+    if (o.dismissible) lines.push('  dismissible: true,');
+    if (o.reducedMotion !== 'auto') lines.push('  reducedMotion: ' + q(o.reducedMotion) + ',');
+    var ctor = lines.length ? 'new CoffeeLoader({\n' + lines.join('\n') + '\n})' : 'new CoffeeLoader()';
+    codeEl.textContent =
+      "import { CoffeeLoader } from 'litha-coffee-loader';\n\n" +
+      'const loader = ' + ctor + ';\n\n' +
+      'loader.start();\n' +
+      '// … votre chargement …\n' +
+      'loader.setProgress(60);\n' +
+      'await loader.done();';
+  }
+
+  function prepare() {
+    clearTimers();
+    loader.stop();
+    loader.configure(readOptions());
+  }
+
+  var scenarios = {
+    indeterminate: function () {
+      loader.start();
+      timers.push(setTimeout(function () { loader.done(); }, 7000));
+    },
+    progress: function () {
+      loader.start();
+      var p = 0;
+      var t = setInterval(function () {
+        p += 2 + Math.random() * 4;
+        if (p >= 100) {
+          clearInterval(t);
+          loader.done();
+        } else {
+          loader.setProgress(p);
+        }
+      }, 140);
+      timers.push(t);
+    },
+    api: function () {
+      var appel = new Promise(function (resolve) {
+        timers.push(setTimeout(function () { resolve({ salles: 12 }); }, 3800));
+      });
+      loader.wrap(appel).then(function (data) {
+        eventsEl.textContent = 'Réponse reçue : ' + data.salles + ' salles du musée';
+      });
+    },
+    error: function () {
+      loader.start();
+      timers.push(setTimeout(function () { loader.fail('Le serveur du musée ne répond pas. Réessayez dans un instant.'); }, 2600));
+    }
+  };
+
+  form.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-run]');
+    if (!btn) return;
+    prepare();
+    scenarios[btn.getAttribute('data-run')]();
+  });
+  form.addEventListener('input', renderCode);
+  form.addEventListener('change', renderCode);
+  renderCode();
+
+  document.getElementById('hero-try').addEventListener('click', function () {
+    prepare();
+    scenarios.progress();
+  });
+
+  function copy(text, button, done) {
+    var ok = function () {
+      var label = button.textContent;
+      button.textContent = 'Copié';
+      if (done) done();
+      setTimeout(function () { button.textContent = label; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (err) { /* ignore */ }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    copy(document.getElementById('cmd').textContent, this, function () {
+      document.getElementById('copy-status').textContent = 'Commande copiée dans le presse-papiers.';
+    });
+  });
+  document.getElementById('copy-code').addEventListener('click', function () {
+    copy(codeEl.textContent, this);
+  });
+
+  // Onglets accessibles (flèches gauche/droite, Début, Fin)
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
