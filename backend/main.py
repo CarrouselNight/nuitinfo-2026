@@ -1,22 +1,49 @@
-from flask import Flask, Response, request
+from fastapi import FastAPI, HTTPException
+from .data import ROOMS, WORKS
 
-app = Flask(__name__)
+app = FastAPI(title="Musée", version="0.3.0")
 
-ACCUEIL = """MUSEE DES REUSSITES DE L'HUMANITE
-
-Nous sommes en 2046.
-Explorez les inventions qui ont change le monde.
-Imaginez l'avenir que vous voulez construire.
-
-Commandes disponibles :
-  curl -sL URL/        accueil
-"""
 
 @app.get("/")
-def accueil():
-    if request.headers.get("User-Agent", "").startswith("curl/"):
-        return Response(ACCUEIL, content_type="text/plain; charset=utf-8")
-    return "<h1>Musée des réussites de l'Humanité</h1>"
+def read_root():
+    return {
+        "message": "welcome in our musuem"
+    }
 
-if __name__ == "__main__":
-    app.run(debug=True)
+
+@app.get("/rooms")
+def get_rooms():
+    return ROOMS
+
+
+@app.get("/works")
+def get_works():
+    return WORKS
+
+
+@app.get("/rooms/{slug}")
+def get_room(slug: str):
+    for room in ROOMS:
+        if room["slug"] == slug:
+            return room
+
+    raise HTTPException(404, "Salle introuvable")
+
+
+@app.get("/rooms/{slug}/works")
+def get_room_works(slug: str):
+    get_room(slug)
+
+    return [
+        work for work in WORKS
+        if work["room"] == slug
+    ]
+
+
+@app.get("/works/{work_id}")
+def get_work(work_id: int):
+    for work in WORKS:
+        if work["id"] == work_id:
+            return work
+
+    raise HTTPException(404, "Œuvre introuvable")
