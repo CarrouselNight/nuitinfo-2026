@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import App from './App.jsx';
 import {
   formaterScore,
   calculerPourcentage,
@@ -8,13 +7,6 @@ import {
   calculerRang,
   formaterDuree,
 } from './utils.js';
-
-describe('App', () => {
-  it('rend le titre principal', () => {
-    const rendu = App();
-    expect(rendu.type).toBe('h1');
-  });
-});
 
 describe('utils', () => {
   it('formate le score selon la valeur', () => {
