@@ -1,7 +1,19 @@
+<<<<<<< HEAD
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from .data import ROOMS, WORKS
 
+=======
+import os
+import secrets
+
+from flask import Flask, Response, request
+from flask_wtf.csrf import CSRFProtect
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+csrf = CSRFProtect(app)
+>>>>>>> 7cb0ff2039ed547aac1af540a665cbefd4aced13
 
 app = FastAPI(title="Musée", version="0.3.0")
 
@@ -23,6 +35,7 @@ def read_root():
         "message": "Welcome to our museum"
     }
 
+<<<<<<< HEAD
 
 @app.get("/rooms")
 def get_rooms():
@@ -60,3 +73,7 @@ def get_work(work_id: int):
             return work
 
     raise HTTPException(404, "Œuvre introuvable")
+=======
+if __name__ == "__main__":
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
+>>>>>>> 7cb0ff2039ed547aac1af540a665cbefd4aced13
