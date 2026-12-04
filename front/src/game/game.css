@@ -5,3 +5,29 @@
   border-radius: 12px;
 }
 .game-modal::backdrop { background: rgba(30, 10, 15, 0.72); }
+
+game-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0;
+  border: 2px solid #5a1f2b;
+  border-radius: 8px;
+}
+.game-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.game-board { margin: 4px 0; padding-left: 1.2rem; }
+
+.game-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.game-board { margin: 4px 0; padding-left: 1.2rem; }
