@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import MuseumGame from "./MuseumGame";
 import "./game.css";
 
 export default function GameLauncher() {
@@ -7,6 +8,7 @@ export default function GameLauncher() {
 
   useEffect(() => {
     const d = dialogRef.current;
+    if (!d) return;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
@@ -19,7 +21,7 @@ export default function GameLauncher() {
 
       <dialog ref={dialogRef} className="game-modal" onClose={() => setOpen(false)}>
         <button type="button" onClick={() => setOpen(false)}>Fermer</button>
-        {open && <p>Le musée arrive ici à l’étape 2.</p>}
+        {open && <MuseumGame />}
       </dialog>
     </>
   );

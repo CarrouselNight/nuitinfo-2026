@@ -38,16 +38,25 @@ export default function MuseumRound({ pseudo, storage = defaultStorage() }) {
 
   useEffect(() => {
     if (over) return undefined;
+    const applyNext = (updater) => {
+      setGame((g) => {
+        const next = updater(g);
+        if (isOver(next)) {
+          setBoard(saveScore(storage, { pseudo, score: finalScore(next), at: Date.now() }));
+        }
+        return next;
+      });
+    };
     const onKeyDown = (e) => {
       if (e.key === " ") {
         e.preventDefault();
-        setGame((g) => fire(g, ENV));
+        applyNext((g) => fire(g, ENV));
         return;
       }
       const dir = keyToDirection(e.key);
       if (!dir) return;
       e.preventDefault();
-      setGame((g) => move(g, dir, ENV));
+      applyNext((g) => move(g, dir, ENV));
     };
     const onKeyUp = (e) => {
       if (e.key === " ") e.preventDefault();
@@ -58,17 +67,21 @@ export default function MuseumRound({ pseudo, storage = defaultStorage() }) {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
     };
-  }, [over]);
+  }, [over, pseudo, storage]);
 
   useEffect(() => {
     if (over) return undefined;
-    const id = setInterval(() => setGame(tickClock), 1000);
+    const id = setInterval(() => {
+      setGame((g) => {
+        const next = tickClock(g);
+        if (isOver(next)) {
+          setBoard(saveScore(storage, { pseudo, score: finalScore(next), at: Date.now() }));
+        }
+        return next;
+      });
+    }, 1000);
     return () => clearInterval(id);
-  }, [over]);
-
-  useEffect(() => {
-    if (over) setBoard(saveScore(storage, { pseudo, score, at: Date.now() }));
-  }, [over, pseudo, score, storage]);
+  }, [over, pseudo, storage]);
 
   const newGame = (e) => {
     e.currentTarget.blur();
