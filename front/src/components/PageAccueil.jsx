@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Porte from './Porte.jsx';
 import './PageAccueil.css';
 
 export default function PageAccueil() {
@@ -22,7 +23,7 @@ export default function PageAccueil() {
         <div className="pilier droit" aria-hidden="true" />
         <div className="galerie-contenu">
           <div className="fronton">
-            <p className="surtitre">Année 2046</p>
+            <p className="surtitre">Anno 2046</p>
             <h1>Musée des Innovations</h1>
             <p className="surtitre">Collection permanente · 2006 — 2046</p>
           </div>
@@ -49,10 +50,14 @@ export default function PageAccueil() {
           </select>
 
           {room && (
-            <article className="cartel" aria-live="polite">
-              <h3>{room.name}</h3>
-              <p>{room.intro}</p>
-            </article>
+            <div className="apercu">
+              <article className="cartel" aria-live="polite">
+                <h3>{room.name}</h3>
+                <p>{room.intro}</p>
+                <p className="invite">Poussez la porte pour entrer.</p>
+              </article>
+              <Porte key={room.slug} room={room} />
+            </div>
           )}
         </div>
       </section>
