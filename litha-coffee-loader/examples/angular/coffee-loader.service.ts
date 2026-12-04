@@ -21,7 +21,7 @@ import {
   HttpInterceptorFn,
 } from '@angular/common/http';
 import { finalize, tap } from 'rxjs';
-import { CoffeeLoader, type CoffeeLoaderOptions } from 'litha-coffee-loader';
+import { CoffeeLoader, type CoffeeLoaderOptions } from '@cdevau01/litha-coffee-loader';
 
 export const SKIP_COFFEE = new HttpContextToken<boolean>(() => false);
 

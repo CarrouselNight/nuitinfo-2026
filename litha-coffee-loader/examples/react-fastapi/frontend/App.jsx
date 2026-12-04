@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCoffee } from 'litha-coffee-loader/react';
+import { useCoffee } from '@cdevau01/litha-coffee-loader/react';
 import { API, getSalles, construireMusee } from './api.js';
 
 export default function App() {

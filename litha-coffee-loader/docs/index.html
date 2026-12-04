@@ -119,8 +119,8 @@
     <nav aria-label="Liens du projet">
       <a href="#essayer">Essayer</a>
       <a href="#exemples">Exemples</a>
-      <a href="https://github.com/VOTRE-EQUIPE/nuitinfo_2026/tree/main/litha-coffee-loader">GitHub</a>
-      <a href="https://www.npmjs.com/package/litha-coffee-loader">npm</a>
+      <a href="https://github.com/CarrouselNight/nuitinfo-2026/tree/main/litha-coffee-loader">GitHub</a>
+      <a href="https://www.npmjs.com/package/@cdevau01/litha-coffee-loader">npm</a>
     </nav>
   </header>
 
@@ -133,7 +133,7 @@
       </div>
       <div>
         <div class="install">
-          <code id="cmd">npm install litha-coffee-loader</code>
+          <code id="cmd">npm install @cdevau01/litha-coffee-loader</code>
           <button class="btn" type="button" id="copy">Copier</button>
         </div>
         <p class="note" id="copy-status" role="status" aria-live="polite">Environ 10 Ko gzip. ESM, CommonJS, CDN et types TypeScript.</p>
@@ -236,7 +236,7 @@
         <button role="tab" id="tab-react" aria-controls="p-react" aria-selected="false" tabindex="-1">React</button>
         <button role="tab" id="tab-cdn" aria-controls="p-cdn" aria-selected="false" tabindex="-1">CDN</button>
       </div>
-      <div role="tabpanel" id="p-js" aria-labelledby="tab-js" tabindex="0"><pre><code>import { CoffeeLoader } from 'litha-coffee-loader';
+      <div role="tabpanel" id="p-js" aria-labelledby="tab-js" tabindex="0"><pre><code>import { CoffeeLoader } from '@cdevau01/litha-coffee-loader';
 
 const loader = new CoffeeLoader({ drink: 'cappuccino' });
 
@@ -250,7 +250,7 @@ const salles = await loader.wrap(
 
 // Progression réelle grâce à Content-Length
 const res = await loader.fetch('/api/export');</code></pre></div>
-      <div role="tabpanel" id="p-react" aria-labelledby="tab-react" tabindex="0" hidden><pre><code>import { CoffeeLoaderProvider, useCoffee } from 'litha-coffee-loader/react';
+      <div role="tabpanel" id="p-react" aria-labelledby="tab-react" tabindex="0" hidden><pre><code>import { CoffeeLoaderProvider, useCoffee } from '@cdevau01/litha-coffee-loader/react';
 
 function Salles() {
   const coffee = useCoffee();
@@ -261,7 +261,7 @@ function Salles() {
 &lt;CoffeeLoaderProvider options={{ drink: 'latte' }}&gt;
   &lt;Salles /&gt;
 &lt;/CoffeeLoaderProvider&gt;</code></pre></div>
-      <div role="tabpanel" id="p-cdn" aria-labelledby="tab-cdn" tabindex="0" hidden><pre><code>&lt;script src="https://unpkg.com/litha-coffee-loader"&gt;&lt;/script&gt;
+      <div role="tabpanel" id="p-cdn" aria-labelledby="tab-cdn" tabindex="0" hidden><pre><code>&lt;script src="https://unpkg.com/@cdevau01/litha-coffee-loader"&gt;&lt;/script&gt;
 &lt;script&gt;
   const loader = new LithaCoffeeLoader.CoffeeLoader();
   loader.start();
@@ -272,7 +272,7 @@ function Salles() {
 
   <footer>
     <p>Réalisé pendant la Nuit de l'Info 2026 pour le défi de Litha Espresso Chartres : torréfaction aux granulés de bois, emballages biosourcés, cafés transportés à la voile.</p>
-    <p>Licence MIT · <a href="https://github.com/VOTRE-EQUIPE/nuitinfo_2026/tree/main/litha-coffee-loader">Code source</a></p>
+    <p>Licence MIT · <a href="https://github.com/CarrouselNight/nuitinfo-2026/tree/main/litha-coffee-loader">Code source</a></p>
   </footer>
 </div>
 
@@ -340,7 +340,7 @@ function Salles() {
     if (o.reducedMotion !== 'auto') lines.push('  reducedMotion: ' + q(o.reducedMotion) + ',');
     var ctor = lines.length ? 'new CoffeeLoader({\n' + lines.join('\n') + '\n})' : 'new CoffeeLoader()';
     codeEl.textContent =
-      "import { CoffeeLoader } from 'litha-coffee-loader';\n\n" +
+      "import { CoffeeLoader } from '@cdevau01/litha-coffee-loader';\n\n" +
       'const loader = ' + ctor + ';\n\n' +
       'loader.start();\n' +
       '// … votre chargement …\n' +

@@ -24,7 +24,7 @@ Les fichiers `frontend/` se posent dans un projet Vite + React :
 ```bash
 npm create vite@latest musee -- --template react
 cd musee
-npm install litha-coffee-loader
+npm install @cdevau01/litha-coffee-loader
 # copiez main.jsx, App.jsx et api.js dans src/
 npm run dev        # http://localhost:5173
 ```

@@ -11,7 +11,7 @@ Un loader affiché dans une fenêtre modale : une machine **Litha Espresso** fai
 - **4 boissons** : espresso, café long, cappuccino, latte.
 - Environ **10 Ko gzip** ; compatible SSR (Next.js, Nuxt) : rien ne touche au `document` à l'import.
 
-Démo : https://VOTRE-EQUIPE.github.io/nuitinfo_2026/
+Démo : https://CarrouselNight.github.io/nuitinfo-2026/
 
 Projet réalisé pendant la Nuit de l'Info 2026 pour le défi « Litha Coffee Loading » de Litha Espresso Chartres (torréfaction aux granulés de bois, emballages biosourcés, cafés transportés par voilier-cargo).
 
@@ -37,13 +37,13 @@ Projet réalisé pendant la Nuit de l'Info 2026 pour le défi « Litha Coffee Lo
 ## Installation
 
 ```bash
-npm install litha-coffee-loader
+npm install @cdevau01/litha-coffee-loader
 ```
 
 Ou sans outil de build, par CDN (le paquet expose la variable globale `LithaCoffeeLoader`) :
 
 ```html
-<script src="https://unpkg.com/litha-coffee-loader"></script>
+<script src="https://unpkg.com/@cdevau01/litha-coffee-loader"></script>
 <script>
   const loader = new LithaCoffeeLoader.CoffeeLoader();
 </script>
@@ -51,9 +51,9 @@ Ou sans outil de build, par CDN (le paquet expose la variable globale `LithaCoff
 
 | Point d'entrée | Contenu |
 | --- | --- |
-| `litha-coffee-loader` | `CoffeeLoader` (ESM `dist/index.js`, CommonJS `dist/index.cjs`) |
-| `litha-coffee-loader/react` | `CoffeeLoaderProvider`, `useCoffee`, `CoffeeLoaderModal`, `useCoffeeLoader` |
-| `litha-coffee-loader/vue` | `CoffeePlugin`, `CoffeeLoaderModal`, `useCoffee` |
+| `@cdevau01/litha-coffee-loader` | `CoffeeLoader` (ESM `dist/index.js`, CommonJS `dist/index.cjs`) |
+| `@cdevau01/litha-coffee-loader/react` | `CoffeeLoaderProvider`, `useCoffee`, `CoffeeLoaderModal`, `useCoffeeLoader` |
+| `@cdevau01/litha-coffee-loader/vue` | `CoffeePlugin`, `CoffeeLoaderModal`, `useCoffee` |
 | `dist/litha-coffee-loader.iife.js` | Version navigateur pour CDN / unpkg |
 
 Les types TypeScript sont inclus (`types/`).
@@ -63,7 +63,7 @@ Les types TypeScript sont inclus (`types/`).
 ### Durée indéterminée
 
 ```js
-import { CoffeeLoader } from 'litha-coffee-loader';
+import { CoffeeLoader } from '@cdevau01/litha-coffee-loader';
 
 const loader = new CoffeeLoader();
 
@@ -272,7 +272,7 @@ new CoffeeLoader({
 Douze messages humoristiques sont intégrés en français et autant en anglais (voilier-cargo, torréfaction aux granulés de bois, barista de 2046…). Ils sont exportés (`HUMOR`) si vous voulez les compléter :
 
 ```js
-import { CoffeeLoader, HUMOR } from 'litha-coffee-loader';
+import { CoffeeLoader, HUMOR } from '@cdevau01/litha-coffee-loader';
 new CoffeeLoader({ messages: [...HUMOR.fr, 'Dépoussiérage des momies…'] });
 ```
 
@@ -292,7 +292,7 @@ Le son est synthétisé avec Web Audio (aucun fichier) : bruit d'infusion pendan
 ## React
 
 ```jsx
-import { CoffeeLoaderProvider, useCoffee } from 'litha-coffee-loader/react';
+import { CoffeeLoaderProvider, useCoffee } from '@cdevau01/litha-coffee-loader/react';
 
 const options = { drink: 'cappuccino' }; // objet stable, hors du rendu
 
@@ -317,7 +317,7 @@ function Musee() {
 Composant déclaratif :
 
 ```jsx
-import { CoffeeLoaderModal } from 'litha-coffee-loader/react';
+import { CoffeeLoaderModal } from '@cdevau01/litha-coffee-loader/react';
 
 <CoffeeLoaderModal
   open={chargement}
@@ -335,14 +335,14 @@ Passer `open` à `false` termine le loader (tasse pleine puis fermeture). `useCo
 
 ```js
 import { createApp } from 'vue';
-import { CoffeePlugin } from 'litha-coffee-loader/vue';
+import { CoffeePlugin } from '@cdevau01/litha-coffee-loader/vue';
 
 createApp(App).use(CoffeePlugin, { drink: 'cappuccino' }).mount('#app');
 ```
 
 ```vue
 <script setup>
-import { useCoffee } from 'litha-coffee-loader/vue';
+import { useCoffee } from '@cdevau01/litha-coffee-loader/vue';
 const coffee = useCoffee(); // ou this.$coffee dans l'Options API
 const charger = () => coffee.wrap(fetch('/api/salles'));
 </script>

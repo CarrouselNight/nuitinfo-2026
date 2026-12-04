@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CoffeeLoaderProvider } from 'litha-coffee-loader/react';
+import { CoffeeLoaderProvider } from '@cdevau01/litha-coffee-loader/react';
 import App from './App.jsx';
 
 // Options stables (hors du rendu) pour ne pas reconfigurer le loader à chaque rendu.
