@@ -1,0 +1,116 @@
+.labyrinthe-page {
+  max-width: 760px;
+  margin: 32px auto 64px;
+  padding: 28px 32px;
+  background: #fff;
+  border: 3px solid #a9afb8;
+  box-shadow: 0 12px 30px rgba(17, 19, 24, 0.08);
+  color: #111318;
+}
+
+.labyrinthe-retour {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #111318;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.labyrinthe-retour:hover {
+  text-decoration: underline;
+}
+
+.labyrinthe-page h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.labyrinthe-intro {
+  margin: 0 0 24px;
+  font-size: 18px;
+  color: #3a404c;
+}
+
+.game-modal {
+  width: min(720px, 96vw);
+  padding: 12px 16px;
+  border: 2px solid #111318;
+  border-radius: 12px;
+}
+
+.game-modal::backdrop {
+  background: rgba(17, 19, 24, 0.72);
+}
+
+.game-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+  font-size: 19px;
+}
+
+.game-name input {
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 18px;
+  border: 2px solid #a9afb8;
+}
+
+.game-name button,
+.game-stage button {
+  padding: 10px 20px;
+  font: inherit;
+  font-size: 18px;
+  color: #fff;
+  background: #111318;
+  border: 2px solid #a9afb8;
+  cursor: pointer;
+}
+
+.game-name button:hover,
+.game-stage button:hover {
+  background: #262b36;
+}
+
+.game-name [role="alert"] {
+  width: 100%;
+  margin: 4px 0 0;
+  color: #b00020;
+}
+
+.game-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+}
+
+.game-stage p {
+  margin: 4px 0;
+  font-size: 18px;
+}
+
+.game-stage [role="status"] {
+  width: 100%;
+  padding: 8px 12px;
+  background: #f4f5f7;
+  border-left: 4px solid #111318;
+}
+
+.game-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0;
+  border: 3px solid #111318;
+  background: #f4f5f7;
+}
+
+.game-board {
+  margin: 8px 0;
+  padding-left: 1.4rem;
+  font-size: 18px;
+}

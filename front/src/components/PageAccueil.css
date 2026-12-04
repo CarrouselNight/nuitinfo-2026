@@ -1,0 +1,50 @@
+.accueil { background: #fff; font-family: 'Cormorant Garamond', Garamond, Georgia, 'Times New Roman', serif; }
+.galerie { display: flex; align-items: center; min-height: 80vh; background-repeat: no-repeat; background-size: 100% 100%; padding: 20px 0; }
+.galerie-contenu { width: 66%; max-width: auto; margin: 0 auto; text-align: center; }
+
+.fronton { background: #111318; color: #fff; outline: 2px solid #a9afb8;}
+.fronton h1 { font-size: clamp(22px, 4.4vh, 46px); font-weight: 400; text-transform: uppercase; letter-spacing: 4px; border-block: 1px solid #a9afb8; }
+.surtitre { text-transform: uppercase; letter-spacing: 5px; font-size: clamp(10px, 1.4vh, 13px); color: #d5d9df; }
+
+.plaque { margin: 2vh auto; padding: 1.2vh 20px; font-size: clamp(13px, 1.9vh, 18px); line-height: 1.4; background: linear-gradient(135deg, #f4f5f7, #dfe2e7, #f4f5f7); border: 4px double #8e949c; }
+.plaque p + p { font-style: italic; }
+
+.galerie h2 { display: flex; align-items: center; gap: 18px; font-size: clamp(14px, 2.2vh, 22px); font-weight: 400; text-transform: uppercase; letter-spacing: 6px; margin-bottom: 1.6vh; }
+.galerie h2::before, .galerie h2::after { content: ''; flex: 1; border-top: 3px double #8e949c; }
+
+.choix-titre { display: block; margin-bottom: 10px; font-size: 17px; font-style: italic; }
+.choix { width: min(100%, 460px); padding: 14px 18px; font: inherit; font-size: 19px; color: #fff; background: #111318; border: 3px solid #a9afb8; cursor: pointer; }
+.choix:focus-visible { outline: 3px solid #111318; outline-offset: 3px; }
+.cartel { max-width: 620px; margin: 28px auto 0; background: #fff; padding: 20px 24px; border: 6px solid #111318; outline: 1px solid #8e949c; outline-offset: 4px; box-shadow: 0 10px 20px #11131826; }
+.cartel h3 { font-size: 22px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid #a9afb8; }
+.cartel p { font-size: 17px; line-height: 1.6; }
+
+.toit { height: 130px; margin: 0 12px; background: linear-gradient(135deg, #8e949c, #d5d9df, #a9afb8); clip-path: polygon(50% 0, 100% 80%, 100% 100%, 0 100%, 0 80%); }
+
+.galerie { position: relative; }
+.pilier { position: absolute; top: 12px; bottom: 12px; width: 12vw; }
+.pilier.gauche { left: 12px; }
+.pilier.droit { right: 12px; }
+.pilier::before, .pilier::after { content: ''; position: absolute; left: 0; right: 0; height: 36px; background: #a9afb8; }
+.pilier::before { top: 0; }
+.pilier::after { bottom: 0; }
+.pilier { background: linear-gradient(90deg, transparent 8%, #a9afb8 8%, #d5d9df 30%, transparent 30%, transparent 39%, #a9afb8 39%, #d5d9df 61%, transparent 61%, transparent 70%, #a9afb8 70%, #d5d9df 92%, transparent 92%); }
+
+@media (max-width: 800px) {
+  .pilier { display: none; }
+  .galerie-contenu { width: 90%; }
+}
+
+.fronton { padding: 28px 16px; }
+.fronton h1 { font-size: clamp(28px, 4vw, 54px); margin: 12px 0; padding: 12px 0; }
+.surtitre { font-size: 13px; }
+.plaque { margin: 44px auto; padding: 26px 30px; font-size: 19px; line-height: 1.7; }
+.galerie h2 { font-size: 22px; margin-bottom: 24px; }
+
+.cafe-musee { margin-top: 56px; }
+.cafe-controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
+.choix-cafe { width: auto; min-width: 260px; font-size: 17px; padding: 12px 16px; }
+.bouton-musee { padding: 12px 24px; font: inherit; font-size: 18px; letter-spacing: 1px; color: #fff; background: #111318; border: 3px solid #a9afb8; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.bouton-musee:hover { background: #262b36; }
+.bouton-musee:focus-visible { outline: 3px solid #111318; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

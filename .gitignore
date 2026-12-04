@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+coverage.xml
+.coverage
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+*.db
+
+backend/scores.json

@@ -1,0 +1,7 @@
+.salle-page { max-width: 800px; margin: 0 auto; padding: 40px 20px; text-align: center; font-family: Garamond, Georgia, 'Times New Roman', serif; animation: apparaitre 1s; }
+.salle-page a { color: #111318; }
+.salle-page h1 { text-transform: uppercase; letter-spacing: 4px; margin: 20px 0 12px; }
+.salle-page ol { list-style: none; margin-top: 32px; }
+.salle-page li { margin-bottom: 28px; padding: 20px; border: 6px solid #111318; outline: 1px solid #8e949c; outline-offset: 4px; }
+.salle-page h2 { font-size: 21px; margin: 6px 0; }
+@keyframes apparaitre { from { opacity: 0; } to { opacity: 1; } }
