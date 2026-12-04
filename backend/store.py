@@ -1,25 +1,18 @@
-"""Compteurs d'applaudissements persistés dans SQLite."""
+"""Compteurs d'applaudissements gardés en mémoire."""
 
-import sqlite3
-from contextlib import closing
+from threading import Lock
 
 
 class VoteStore:
-    def __init__(self, path):
-        self.path = str(path)
-        self._run("CREATE TABLE IF NOT EXISTS votes (id INTEGER PRIMARY KEY, total INTEGER NOT NULL)")
-
-    def _run(self, query, params=()):
-        with closing(sqlite3.connect(self.path, timeout=5)) as connection, connection:
-            return connection.execute(query, params).fetchall()
+    def __init__(self, _path=None):
+        self._totals = {}
+        self._lock = Lock()
 
     def totals(self):
-        return dict(self._run("SELECT id, total FROM votes"))
+        with self._lock:
+            return dict(self._totals)
 
     def applaud(self, work_id):
-        rows = self._run(
-            "INSERT INTO votes VALUES (?, 1) "
-            "ON CONFLICT(id) DO UPDATE SET total = total + 1 RETURNING total",
-            (work_id,),
-        )
-        return rows[0][0]
+        with self._lock:
+            self._totals[work_id] = self._totals.get(work_id, 0) + 1
+            return self._totals[work_id]
