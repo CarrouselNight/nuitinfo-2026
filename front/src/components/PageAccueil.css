@@ -40,3 +40,11 @@
 .surtitre { font-size: 13px; }
 .plaque { margin: 44px auto; padding: 26px 30px; font-size: 19px; line-height: 1.7; }
 .galerie h2 { font-size: 22px; margin-bottom: 24px; }
+
+.cafe-musee { margin-top: 56px; }
+.cafe-controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
+.choix-cafe { width: auto; min-width: 260px; font-size: 17px; padding: 12px 16px; }
+.bouton-musee { padding: 12px 24px; font: inherit; font-size: 18px; letter-spacing: 1px; color: #fff; background: #111318; border: 3px solid #a9afb8; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.bouton-musee:hover { background: #262b36; }
+.bouton-musee:focus-visible { outline: 3px solid #111318; outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

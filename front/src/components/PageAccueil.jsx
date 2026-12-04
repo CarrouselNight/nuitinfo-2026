@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import Porte from './Porte.jsx';
+import { CoffeeLoaderModal } from '../coffee-loader/react.js';
 import './PageAccueil.css';
 
 export default function PageAccueil() {
   const [rooms, setRooms] = useState([]);
   const [error, setError] = useState(false);
   const [slug, setSlug] = useState('');
+  const [drink, setDrink] = useState('');
+  const [coffeeOpen, setCoffeeOpen] = useState(false);
   const room = rooms.find((item) => item.slug === slug);
 
   useEffect(() => {
@@ -14,6 +17,12 @@ export default function PageAccueil() {
       .then((data) => setRooms(data.rooms))
       .catch(() => setError(true));
   }, []);
+
+  useEffect(() => {
+    if (!coffeeOpen) return undefined;
+    const timer = setTimeout(() => setCoffeeOpen(false), 3200);
+    return () => clearTimeout(timer);
+  }, [coffeeOpen]);
 
   return (
     <div className="accueil">
@@ -59,6 +68,44 @@ export default function PageAccueil() {
               <Porte key={room.slug} room={room} />
             </div>
           )}
+
+          <section className="cafe-musee" aria-labelledby="titre-cafe">
+            <h2 id="titre-cafe">Le Café du Musée</h2>
+            <article className="cartel">
+              <h3>Pause Torréfaction · Litha Espresso</h3>
+              <p>
+                Avant de poursuivre votre visite à travers les décennies, accordez-vous une pause
+                autour d&apos;un café fraîchement extrait.
+              </p>
+              <div className="cafe-controles">
+                <label htmlFor="boisson" className="sr-only">Choisir une boisson</label>
+                <select
+                  id="boisson"
+                  className="choix choix-cafe"
+                  value={drink}
+                  onChange={(event) => setDrink(event.target.value)}
+                >
+                  <option value="">Espresso — Corsé &amp; intense</option>
+                  <option value="latte">Latte — Douceur lactée</option>
+                  <option value="cappuccino">Cappuccino — Mousse onctueuse</option>
+                </select>
+                <button
+                  type="button"
+                  className="bouton-musee"
+                  onClick={() => setCoffeeOpen(true)}
+                >
+                  Servir un café
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <CoffeeLoaderModal
+            open={coffeeOpen}
+            drink={drink || undefined}
+            onCancel={() => setCoffeeOpen(false)}
+            onClose={() => setCoffeeOpen(false)}
+          />
         </div>
       </section>
     </div>
