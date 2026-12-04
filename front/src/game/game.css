@@ -1,0 +1,7 @@
+.game-modal {
+  width: min(720px, 96vw);
+  padding: 12px 16px;
+  border: 2px solid #5a1f2b;
+  border-radius: 12px;
+}
+.game-modal::backdrop { background: rgba(30, 10, 15, 0.72); }
