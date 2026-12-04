@@ -3,6 +3,7 @@ import re
 import pytest
 from fastapi.testclient import TestClient
 
+from backend import main as api_main
 from backend.data import ROOMS, WORKS
 from backend.main import create_app
 
@@ -84,3 +85,24 @@ def test_json_routes(client):
     assert client.get("/works/1").json()["id"] == 1
     assert client.get("/rooms/inconnue").status_code == 404
     assert client.get("/works/999").status_code == 404
+
+
+def test_scores_endpoints(tmp_path, monkeypatch):
+    fake_file = tmp_path / "scores.json"
+    monkeypatch.setattr(api_main, "SCORES_FILE", fake_file)
+    scores_client = TestClient(api_main.create_app(tmp_path / "v.db"))
+
+    assert scores_client.get("/api/scores").json() == []
+
+    fake_file.write_text("contenu-invalide", encoding="utf-8")
+    assert scores_client.get("/api/scores").json() == []
+
+    res1 = scores_client.post("/api/scores", json={"pseudo": "Ana", "score": 120, "at": 1})
+    assert res1.status_code == 200
+    assert res1.json()[0]["pseudo"] == "Ana"
+
+    res2 = scores_client.post("/api/scores", json={"pseudo": "Léa", "score": 450, "at": 2})
+    assert [item["pseudo"] for item in res2.json()] == ["Léa", "Ana"]
+
+    bad = scores_client.post("/api/scores", json={"pseudo": "ab", "score": 10})
+    assert bad.status_code == 422

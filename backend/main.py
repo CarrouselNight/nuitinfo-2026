@@ -1,5 +1,6 @@
 """API du musée : React pour les navigateurs, texte pour les terminaux."""
 
+import json
 import os
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -7,6 +8,7 @@ from urllib.parse import parse_qs
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
+from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException
 
 from backend import render
@@ -16,6 +18,23 @@ from backend.store import VoteStore
 ROOT = Path(__file__).resolve().parent.parent
 NO_CACHE = {"Cache-Control": "no-store", "Vary": "User-Agent, Accept"}
 ROOMS_BY_SLUG = {room["slug"]: room for room in ROOMS}
+SCORES_FILE = Path(__file__).with_name("scores.json")
+
+
+class ScoreEntry(BaseModel):
+    pseudo: str = Field(min_length=3, max_length=24)
+    score: int
+    at: int = 0
+
+
+def _read_scores() -> list[dict]:
+    if not SCORES_FILE.exists():
+        return []
+    try:
+        data = json.loads(SCORES_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
 
 
 def is_terminal(request):
@@ -66,6 +85,19 @@ def create_app(db_path=None, dist=None):
         if is_terminal(request) and not request.url.path.startswith(("/api/", "/rooms", "/works")):
             return text(render.error(str(exc.detail)), exc.status_code)
         return JSONResponse({"detail": exc.detail}, exc.status_code)
+
+    @app.get("/api/scores")
+    def get_scores() -> list[dict]:
+        scores = _read_scores()
+        return sorted(scores, key=lambda item: item.get("score", 0), reverse=True)[:10]
+
+    @app.post("/api/scores")
+    def post_score(entry: ScoreEntry) -> list[dict]:
+        scores = _read_scores()
+        scores.append(entry.model_dump())
+        top = sorted(scores, key=lambda item: item.get("score", 0), reverse=True)[:10]
+        SCORES_FILE.write_text(json.dumps(top, ensure_ascii=False), encoding="utf-8")
+        return top
 
     @app.get("/api/museum")
     def api_museum():

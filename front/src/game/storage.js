@@ -1,36 +1,78 @@
-import { trierClassement } from "../utils.js";
-
 export const STORAGE_KEY = "museum-leaderboard";
 export const MAX_SCORES = 10;
 
-export function defaultStorage(root = globalThis) {
+export function defaultStorage(env = globalThis) {
   try {
-    return root.localStorage ?? null;
+    return env.localStorage ?? null;
   } catch {
     return null;
   }
 }
 
-export function loadScores(storage) {
+function sortAndTrim(entries) {
+  return [...entries]
+    .filter((item) => item && typeof item.pseudo === "string" && typeof item.score === "number")
+    .sort((a, b) => b.score - a.score)
+    .slice(0, MAX_SCORES);
+}
+
+function writeLocal(storage, entries) {
+  if (!storage) return;
   try {
-    const list = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "[]");
-    return Array.isArray(list) ? list : [];
+    storage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  } catch {
+    // Ignorer si le stockage local est plein ou bloqué
+  }
+}
+
+export function loadScores(storage) {
+  if (!storage) return [];
+  try {
+    const raw = storage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? sortAndTrim(parsed) : [];
   } catch {
     return [];
   }
 }
 
-function write(storage, scores) {
+export function saveScore(storage, entry) {
+  const next = sortAndTrim([...loadScores(storage), entry]);
+  writeLocal(storage, next);
+  return next;
+}
+
+export async function fetchServerScores(storage) {
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(scores));
-    return true;
+    if (typeof fetch !== "function") return loadScores(storage);
+    const res = await fetch("/api/scores");
+    if (!res || !res.ok) return loadScores(storage);
+    const data = await res.json();
+    if (!Array.isArray(data)) return loadScores(storage);
+    const sorted = sortAndTrim(data);
+    writeLocal(storage, sorted);
+    return sorted;
   } catch {
-    return false;
+    return loadScores(storage);
   }
 }
 
-export function saveScore(storage, entry) {
-  const scores = trierClassement([...loadScores(storage), entry]).slice(0, MAX_SCORES);
-  if (storage) write(storage, scores);
-  return scores;
+export async function postServerScore(storage, entry) {
+  try {
+    if (typeof fetch !== "function") return loadScores(storage);
+    const res = await fetch("/api/scores", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    });
+    if (!res || !res.ok) return loadScores(storage);
+    const data = await res.json();
+    if (!Array.isArray(data)) return loadScores(storage);
+    const sorted = sortAndTrim(data);
+    writeLocal(storage, sorted);
+    return sorted;
+  } catch {
+    return loadScores(storage);
+  }
 }
