@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import {
   formaterScore,
@@ -10,9 +12,21 @@ import {
 } from './utils.js';
 
 describe('App', () => {
-  it('rend le titre principal', () => {
+  it('rend le titre principal et ouvre le loader au clic', () => {
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     const rendu = App();
-    expect(rendu.type).toBe('h1');
+    expect(rendu.type).toBe('main');
+
+    const div = document.createElement('div');
+    document.body.appendChild(div);
+    const root = createRoot(div);
+    act(() => root.render(rendu));
+    const btn = div.querySelector('button');
+    expect(btn.textContent).toContain('Lancer le loader café');
+    act(() => btn.click());
+    expect(document.querySelector('litha-coffee-loader')).not.toBeNull();
+    act(() => root.unmount());
+    div.remove();
   });
 });
 
