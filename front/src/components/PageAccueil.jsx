@@ -4,7 +4,7 @@ import Porte from './Porte.jsx';
 import { CoffeeLoaderModal } from '../coffee-loader/react.js';
 import './PageAccueil.css';
 
-export default function PageAccueil() {
+export default function PageAccueil({ onReplayTeaser }) {
   const [rooms, setRooms] = useState([]);
   const [error, setError] = useState(false);
   const [slug, setSlug] = useState('');
@@ -47,6 +47,13 @@ export default function PageAccueil() {
               Certaines victoires ont réellement eu lieu, de 2006 à 2023. D&apos;autres, de 2027 à
               2046, sont imaginées : à nous de les construire.
             </p>
+            {onReplayTeaser && (
+              <div style={{ marginTop: '16px', textAlign: 'center' }}>
+                <button type="button" className="bouton-musee" onClick={onReplayTeaser}>
+                  Revoir l&apos;animation 3D (30 s)
+                </button>
+              </div>
+            )}
           </div>
 
           <h2>Les collections</h2>

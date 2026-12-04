@@ -1,14 +1,44 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
 
 import Accueil from './components/PageAccueil.jsx';
 import Salle from './components/Salle.jsx';
 import Layout from './components/Layout.jsx';
 import MuseumGame from './game/MuseumGame.jsx';
+import Teaser30s from './components/Teaser30s.jsx';
+
+function canRunWebGL() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return false;
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
+  const [showTeaser, setShowTeaser] = useState(
+    () => canRunWebGL() && window.location.pathname === '/'
+  );
+
   return (
     <BrowserRouter>
+      {showTeaser && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            width: '100vw',
+            height: '100vh',
+            zIndex: 9999,
+          }}
+        >
+          <Teaser30s onGoHome={() => setShowTeaser(false)} />
+        </div>
+      )}
+
       <Routes>
         <Route path="/salle/:slug" element={<Layout><Salle /></Layout>} />
         <Route
@@ -27,7 +57,14 @@ export default function App() {
             </Layout>
           )}
         />
-        <Route path="*" element={<Layout><Accueil /></Layout>} />
+        <Route
+          path="*"
+          element={(
+            <Layout>
+              <Accueil onReplayTeaser={() => setShowTeaser(true)} />
+            </Layout>
+          )}
+        />
       </Routes>
     </BrowserRouter>
   );
