@@ -1,46 +1,38 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
+
 import fermee from '../assets/porte_fermee.png';
 import entrouverte from '../assets/porte_entrouverte.png';
 import ouverte from '../assets/porte_ouverte.png';
+
 import './Porte.css';
 
-const IMAGES = [fermee, entrouverte, ouverte];
-const DELAIS = [0, 700, 800, 1100];
-
 export default function Porte({ room }) {
-  const [etape, setEtape] = useState(0);
-  const navigate = useNavigate();
+    const [image, setImage] = useState(fermee);
+    const [animation, setAnimation] = useState(false);
+    const navigate = useNavigate();
 
-  useEffect(() => {
-    if (etape === 0) return undefined;
-    const timer = setTimeout(() => {
-      if (etape === 3) navigate(`/salle/${room.slug}`);
-      else setEtape(etape + 1);
-    }, DELAIS[etape]);
-    return () => clearTimeout(timer);
-  }, [etape, navigate, room.slug]);
+    function ouvrir() {
+        setAnimation(true);
+        setImage(entrouverte);
 
-  return (
-    <>
-      <button
-        type="button"
-        className={`porte etape-${etape}`}
-        aria-label={`Entrer dans la salle ${room.name}`}
-        disabled={etape > 0}
-        onClick={() => setEtape(1)}
-      >
-        <span className="lumiere" />
-        {IMAGES.map((image, index) => (
-          <img
-            key={image}
-            src={image}
-            alt=""
-            className={index === Math.min(etape, 2) ? 'visible' : ''}
-          />
-        ))}
-      </button>
-      {etape === 3 && <div className="eblouissement" aria-hidden="true" />}
-    </>
-  );
+        setTimeout(() => {
+            setImage(ouverte);
+        }, 700);
+
+        setTimeout(() => {
+            navigate(`/salle/${room.slug}`);
+        }, 1500);
+    }
+
+    return (
+        <button
+            className="porte"
+            onClick={ouvrir}
+            disabled={animation}
+            aria-label={`Entrer dans la salle ${room.name}`}
+        >
+            <img src={image} alt={room.name} />
+        </button>
+    );
 }
