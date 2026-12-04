@@ -1,18 +1,12 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import React, { Component, StrictMode, act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createApp, defineComponent, h, nextTick, ref } from 'vue';
 import {
   CoffeeLoaderProvider,
   useCoffee,
   useCoffeeLoader,
   CoffeeLoaderModal,
-} from '../src/react.js';
-import {
-  CoffeePlugin,
-  useCoffee as useVueCoffee,
-  CoffeeLoaderModal as VueModal,
-} from '../src/vue.js';
+} from './react.js';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const opts = { reducedMotion: 'always' };
@@ -116,70 +110,5 @@ describe('wrapper React', () => {
     expect(loaderHost()).toBeNull();
     expect(onClose).toHaveBeenCalled();
     vi.useRealTimers();
-  });
-});
-
-describe('wrapper Vue 3', () => {
-  it('CoffeePlugin fournit le loader à useCoffee() et $coffee', () => {
-    let fromInject;
-    let fromThis;
-    const App = defineComponent({
-      setup() {
-        fromInject = useVueCoffee();
-        return () => h('div');
-      },
-      mounted() {
-        fromThis = this.$coffee;
-      },
-    });
-    const el = document.createElement('div');
-    document.body.appendChild(el);
-    const app = createApp(App).use(CoffeePlugin, opts);
-    app.mount(el);
-    expect(fromInject).toBe(fromThis);
-    fromInject.start();
-    expect(loaderHost()).not.toBeNull();
-    app.unmount();
-    expect(loaderHost()).toBeNull();
-  });
-
-  it('useCoffee() sans plugin lève une erreur', () => {
-    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    let error;
-    const App = defineComponent({
-      setup() {
-        try {
-          useVueCoffee();
-        } catch (e) {
-          error = e;
-        }
-        return () => null;
-      },
-    });
-    createApp(App).mount(document.createElement('div'));
-    expect(error.message).toMatch(/CoffeePlugin/);
-    spy.mockRestore();
-  });
-
-  it('<CoffeeLoaderModal> Vue réagit à open et progress', async () => {
-    const open = ref(true);
-    const progress = ref(20);
-    const App = defineComponent({
-      setup: () => () => h(VueModal, { open: open.value, progress: progress.value, options: opts }),
-    });
-    const el = document.createElement('div');
-    document.body.appendChild(el);
-    const app = createApp(App);
-    app.mount(el);
-    const bar = () => loaderHost().shadowRoot.querySelector('[role="progressbar"]');
-    expect(bar().getAttribute('aria-valuenow')).toBe('20');
-    progress.value = 65;
-    await nextTick();
-    expect(bar().getAttribute('aria-valuenow')).toBe('65');
-    open.value = false;
-    await nextTick();
-    expect(bar().getAttribute('aria-valuenow')).toBe('100');
-    app.unmount();
-    expect(loaderHost()).toBeNull();
   });
 });

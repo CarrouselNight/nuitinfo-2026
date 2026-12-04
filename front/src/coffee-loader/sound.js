@@ -20,7 +20,7 @@ export function createSound() {
       master = ctx.createGain();
       master.gain.value = volume;
       master.connect(ctx.destination);
-    } catch (e) {
+    } catch {
       ctx = null;
     }
     return ctx;
@@ -90,7 +90,7 @@ export function createSound() {
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
         src.stop(t + 0.35);
         lfo.stop(t + 0.35);
-      } catch (e) {
+      } catch {
         /* déjà arrêté */
       }
     },

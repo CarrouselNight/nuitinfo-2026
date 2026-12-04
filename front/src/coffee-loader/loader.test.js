@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
-import { CoffeeLoader, createCoffeeLoader, HUMOR, STRINGS, DRINK_NAMES } from '../src/index.js';
-import { DRINKS, layerLevels } from '../src/drinks.js';
-import { STYLES } from '../src/styles.js';
+import { CoffeeLoader, createCoffeeLoader, HUMOR, STRINGS, DRINK_NAMES } from './index.js';
+import { DRINKS, layerLevels } from './drinks.js';
+import { STYLES } from './styles.js';
 
 const created = [];
 const make = (o) => {

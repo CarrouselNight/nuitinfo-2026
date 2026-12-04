@@ -44,8 +44,10 @@ export function useCoffeeLoader(options) {
 export function CoffeeLoaderModal(props) {
   const { open, progress = null, message, drink, error, onCancel, onClose, onDone, options } = props;
   const [loader] = useState(() => new CoffeeLoader(options));
-  const handlers = useRef({});
-  handlers.current = { onCancel, onClose, onDone };
+  const handlers = useRef({ onCancel, onClose, onDone });
+  useEffect(() => {
+    handlers.current = { onCancel, onClose, onDone };
+  }, [onCancel, onClose, onDone]);
 
   useEffect(() => {
     const offs = [

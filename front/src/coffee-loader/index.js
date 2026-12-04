@@ -407,7 +407,7 @@ export class CoffeeLoader {
     this._applyAll();
     try {
       this._dialog.focus({ preventScroll: true });
-    } catch (e) {
+    } catch {
       /* ignore */
     }
   }
@@ -464,7 +464,7 @@ export class CoffeeLoader {
     if (prev && prev.focus && prev.isConnected !== false) {
       try {
         prev.focus({ preventScroll: true });
-      } catch (e) {
+      } catch {
         /* ignore */
       }
     }
